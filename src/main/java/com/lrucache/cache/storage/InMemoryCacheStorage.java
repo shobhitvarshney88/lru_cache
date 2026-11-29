@@ -11,20 +11,22 @@ public class InMemoryCacheStorage implements CacheStorage {
         this.cacheMap = new HashMap<>(capacity);
     }
 
-    @override
+    @Override
     public String get(String key) {
         return cacheMap.get(key);
     }
 
+    @Override
     public void put(String key, String value) {
         cacheMap.put(key, value);
     }
 
-    @override
+    @Override
     public boolean isFull() {
         return this.cacheMap.size() == this.capacity;
     }
 
+    @Override
     public void remove(String key) {
         cacheMap.remove(key);
     }
